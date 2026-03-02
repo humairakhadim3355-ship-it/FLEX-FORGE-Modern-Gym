@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/favicon.jpeg" type="image/x-icon">
+  <title>FLEX FORGE | Modern Gym</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts (sporty & clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-bg: #0a0f0f;
+      --card-bg: #1a2222;
+      --primary-orange: #ff4a17;
+      --secondary-orange: #e03d0e;
+      --light-text: #f5f5f5;
+      --gray-text: #b0b8b8;
+      --neon-glow: rgba(255, 74, 23, 0.3);
+      --border-glow: #ff4a17;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--light-text);
+      scroll-behavior: smooth;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2.5rem;
+      border-bottom: 4px solid var(--primary-orange);
+      padding-bottom: 8px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .bg-charcoal {
+      background-color: var(--card-bg);
+    }
+
+    /* ===== STICKY NAVBAR ===== */
+    .navbar {
+      background-color: #0e1414;
+      padding: 15px 0;
+      border-bottom: 2px solid var(--primary-orange);
+      transition: all 0.3s;
+    }
+
+    .navbar-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--light-text) !important;
+      letter-spacing: 2px;
+    }
+
+    .navbar-brand span {
+      color: var(--primary-orange);
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--light-text) !important;
+      font-weight: 500;
+      margin: 0 12px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-orange) !important;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-orange);
+      transition: width 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      margin-top: 76px;
+      /* navbar offset */
+      background: linear-gradient(135deg, #111918 0%, #1f2a2a 100%);
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 74, 23, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary-orange);
+      display: block;
+      font-size: 5rem;
+    }
+
+    .hero .btn-train {
+      background-color: var(--primary-orange);
+      border: none;
+      color: white;
+      padding: 14px 40px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: 40px;
+      box-shadow: 0 8px 20px var(--neon-glow);
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .hero .btn-train:hover {
+      background-color: var(--secondary-orange);
+      transform: scale(1.03);
+      box-shadow: 0 12px 28px var(--neon-glow);
+    }
+
+    .hero-stats {
+      margin-top: 50px;
+    }
+
+    .hero-stats .stat-item {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-orange);
+    }
+
+    .hero-stats .stat-label {
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    /* ===== TRAINING PROGRAMS ===== */
+    .program-card {
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      padding: 40px 20px;
+      text-align: center;
+      border: 1px solid #2f3b3b;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+
+    .program-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary-orange);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .program-icon {
+      font-size: 3.8rem;
+      color: var(--primary-orange);
+      margin-bottom: 20px;
+    }
+
+    .program-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .program-card p {
+      color: var(--gray-text);
+    }
+
+    /* ===== TRAINERS ===== */
+    .trainer-card {
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #2f3b3b;
+      transition: 0.3s;
+    }
+
+    .trainer-card:hover {
+      border-color: var(--primary-orange);
+      transform: scale(1.02);
+    }
+
+    .trainer-img {
+      height: 300px;
+      background-size: cover;
+      background-position: top center;
+      filter: grayscale(20%);
+    }
+
+    .trainer-info {
+      padding: 25px 15px 20px;
+      text-align: center;
+    }
+
+    .trainer-info h4 {
+      font-size: 1.6rem;
+      margin-bottom: 5px;
+    }
+
+    .trainer-info .role {
+      color: var(--primary-orange);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .trainer-info .social-trainer i {
+      color: var(--gray-text);
+      margin: 8px 10px;
+      transition: color 0.3s;
+    }
+
+    .trainer-info .social-trainer i:hover {
+      color: var(--primary-orange);
+    }
+
+    /* ===== MEMBERSHIP PLANS ===== */
+    .plan-card {
+      background-color: var(--card-bg);
+      border-radius: 30px;
+      padding: 40px 20px;
+      text-align: center;
+      border: 1px solid #2f3b3b;
+      transition: 0.3s;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card.popular {
+      border: 2px solid var(--primary-orange);
+      transform: scale(1.02);
+      box-shadow: 0 0 20px var(--neon-glow);
+    }
+
+    .plan-card.popular::before {
+      content: '🔥 MOST POPULAR';
+      position: absolute;
+      top: 20px;
+      right: -30px;
+      background: var(--primary-orange);
+      color: white;
+      padding: 5px 40px;
+      transform: rotate(45deg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .plan-price {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--primary-orange);
+      margin: 20px 0;
+    }
+
+    .plan-price span {
+      font-size: 1rem;
+      color: var(--gray-text);
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .plan-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #2f3b3b;
+    }
+
+    .btn-plan {
+      background: transparent;
+      border: 2px solid var(--primary-orange);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    .btn-plan:hover {
+      background: var(--primary-orange);
+      color: white;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-info i {
+      color: var(--primary-orange);
+      margin-right: 15px;
+      font-size: 1.5rem;
+    }
+
+    .contact-form .form-control {
+      background: #1f2a2a;
+      border: 1px solid #2f3b3b;
+      border-radius: 30px;
+      padding: 14px 20px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .contact-form .form-control:focus {
+      border-color: var(--primary-orange);
+      box-shadow: 0 0 0 3px var(--neon-glow);
+      background: #1f2a2a;
+    }
+
+    .btn-submit {
+      background-color: var(--primary-orange);
+      border: none;
+      border-radius: 40px;
+      padding: 14px 36px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--secondary-orange);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background-color: #0a1010;
+      padding: 40px 0;
+      border-top: 2px solid var(--primary-orange);
+    }
+
+    .social-icon {
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      background: #1f2a2a;
+      border-radius: 50%;
+      line-height: 44px;
+      text-align: center;
+      color: white;
+      margin: 0 6px;
+      transition: 0.3s;
+    }
+
+    .social-icon:hover {
+      background: var(--primary-orange);
+      transform: translateY(-5px);
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 2.2rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero h1 .highlight {
+        font-size: 3.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== STICKY NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">FLEX<span>FORGE</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trainers">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero d-flex align-items-center">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1>FORGE YOUR<br><span class="highlight">BEAST</span></h1>
+          <p class="lead fs-4 mb-4" style="color: var(--gray-text);">Elite training. Raw intensity. Real results.</p>
+          <a href="#programs" class="btn btn-train"><i class="fas fa-dumbbell me-2"></i>Start training</a>
+          <div class="hero-stats row mt-5">
+            <div class="col-4"><span class="stat-item">500+</span> <span class="stat-label d-block">members</span></div>
+            <div class="col-4"><span class="stat-item">15</span> <span class="stat-label d-block">pro trainers</span>
+            </div>
+            <div class="col-4"><span class="stat-item">24/7</span> <span class="stat-label d-block">access</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center d-none d-lg-block">
+          <!-- abstract fitness graphic (modern) -->
+          <img src="/images/image.jpeg" width="500" height="500" alt="Grip graphic" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAINING PROGRAMS ===== -->
+  <section id="programs" class="section-padding">
+    <div class="container">
+      <h2 class="text-center">Training programs</h2>
+      <div class="row g-4 mt-2">
+        <div class="col-md-6 col-lg-3">
+          <div class="program-card">
+            <div class="program-icon"><i class="fas fa-dumbbell"></i></div>
+            <h3>Strength</h3>
+            <p>Powerlifting, olympic lifting & functional strength.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="program-card">
+            <div class="program-icon"><i class="fas fa-heartbeat"></i></div>
+            <h3>HIIT</h3>
+            <p>High intensity interval training to torch fat.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="program-card">
+            <div class="program-icon"><i class="fas fa-person-running"></i></div>
+            <h3>Endurance</h3>
+            <p>Cardio, stamina & marathon prep.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="program-card">
+            <div class="program-icon"><i class="fas fa-hand-fist"></i></div>
+            <h3>Boxing</h3>
+            <p>Technique, bag work & conditioning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAINERS ===== -->
+  <section id="trainers" class="section-padding bg-charcoal">
+    <div class="container">
+      <h2 class="text-center">Elite trainers</h2>
+      <div class="row g-4 mt-3">
+        <!-- trainer 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="trainer-card">
+            <div class="trainer-img"
+              style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%232d3a3a%22/%3E%3Ccircle cx=%22150%22 cy=%22120%22 r=%2245%22 fill=%22%233f4f4f%22/%3E%3Crect x=%22110%22 y=%22180%22 width=%2280%22 height=%22100%22 fill=%22%233f4f4f%22/%3E%3Ctext x=%2290%22 y=%22260%22 fill=%22%23ff4a17%22 font-size=%2230%22 font-weight=%22bold%22%3E💪%3C/text%3E%3C/svg%3E');">
+              <img src="/images/Marcus Steel.jpeg" width="300" height="300" alt="Marcus Steel">
+            </div>
+            <div class="trainer-info">
+              <h4>Marcus Steel</h4>
+              <p class="role">Head Strength Coach</p>
+              <div class="social-trainer">
+                <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- trainer 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="trainer-card">
+            <div class="trainer-img"
+              style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%232d3a3a%22/%3E%3Ccircle cx=%22150%22 cy=%22120%22 r=%2245%22 fill=%22%233f4f4f%22/%3E%3Crect x=%22110%22 y=%22180%22 width=%2280%22 height=%22100%22 fill=%22%233f4f4f%22/%3E%3Ctext x=%2295%22 y=%22260%22 fill=%22%23ff4a17%22 font-size=%2230%22%3E🏋️%3C/text%3E%3C/svg%3E');">
+              <img src="/images/Lena Cross.jpeg" width="300" height="300" alt="Lena Cross">
+            </div>
+            <div class="trainer-info">
+              <h4>Lena Cross</h4>
+              <p class="role">HIIT & Conditioning</p>
+              <div class="social-trainer">
+                <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- trainer 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="trainer-card">
+            <div class="trainer-img"
+              style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%232d3a3a%22/%3E%3Ccircle cx=%22150%22 cy=%22120%22 r=%2245%22 fill=%22%233f4f4f%22/%3E%3Crect x=%22110%22 y=%22180%22 width=%2280%22 height=%22100%22 fill=%22%233f4f4f%22/%3E%3Ctext x=%2295%22 y=%22260%22 fill=%22%23ff4a17%22 font-size=%2230%22%3E🥊%3C/text%3E%3C/svg%3E');">
+              <img src="/images/Dexter Kane.jpeg" width="300" height="300" alt="Dexter Kane">
+            </div>
+            <div class="trainer-info">
+              <h4>Dexter Kane</h4>
+              <p class="role">Boxing & MMA</p>
+              <div class="social-trainer">
+                <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- trainer 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="trainer-card">
+            <div class="trainer-img"
+              style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%232d3a3a%22/%3E%3Ccircle cx=%22150%22 cy=%22120%22 r=%2245%22 fill=%22%233f4f4f%22/%3E%3Crect x=%22110%22 y=%22180%22 width=%2280%22 height=%22100%22 fill=%22%233f4f4f%22/%3E%3Ctext x=%2295%22 y=%22260%22 fill=%22%23ff4a17%22 font-size=%2230%22%3E🧘%3C/text%3E%3C/svg%3E');">
+              <img src="/images/Maya Sol.jpeg" width="300" height="300" alt="Maya Sol">
+            </div>
+            <div class="trainer-info">
+              <h4>Maya Sol</h4>
+              <p class="role">Yoga & Mobility</p>
+              <div class="social-trainer">
+                <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEMBERSHIP PLANS ===== -->
+  <section id="plans" class="section-padding">
+    <div class="container">
+      <h2 class="text-center">Membership plans</h2>
+      <div class="row g-4 mt-3">
+        <div class="col-md-4">
+          <div class="plan-card">
+            <h3>Starter</h3>
+            <div class="plan-price">$29<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>Access to gym floor</li>
+              <li>1 group class per week</li>
+              <li>Locker room access</li>
+              <li>Free wifi</li>
+            </ul>
+            <button class="btn-plan" onclick="alert('✅ Starter plan selected (demo)')">Join now</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="plan-card popular">
+            <h3>Pro</h3>
+            <div class="plan-price">$59<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>Unlimited gym access</li>
+              <li>Unlimited group classes</li>
+              <li>1 PT session / month</li>
+              <li>Sauna & recovery</li>
+            </ul>
+            <button class="btn-plan" onclick="alert('🔥 Pro plan selected (demo)')">Join now</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="plan-card">
+            <h3>Elite</h3>
+            <div class="plan-price">$99<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>All Pro features</li>
+              <li>4 PT sessions / month</li>
+              <li>Nutrition coaching</li>
+              <li>Priority booking</li>
+            </ul>
+            <button class="btn-plan" onclick="alert('💪 Elite plan selected (demo)')">Join now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact" class="section-padding bg-charcoal">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <h2 class="text-start" style="border-bottom: none;">Hit the gym</h2>
+          <p class="lead mb-4">We’re ready when you are.</p>
+          <div class="contact-info">
+            <p><i class="fas fa-map-marker-alt"></i> 1212 Iron Street, Los Angeles, CA</p>
+            <p><i class="fas fa-phone"></i> +1 (800) 445-6789</p>
+            <p><i class="fas fa-envelope"></i> forge@flexforge.com</p>
+            <p><i class="fas fa-clock"></i> Mon-Sun: 5am - 12am</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <form class="contact-form">
+            <div class="row">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your name">
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Email">
+              </div>
+            </div>
+            <input type="text" class="form-control" placeholder="Subject">
+            <textarea class="form-control" rows="5" placeholder="Message..."></textarea>
+            <div class="text-end">
+              <button type="button" class="btn btn-submit" onclick="alert('Message sent (demo)')">Send message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+          <p class="mb-0" style="color: var(--gray-text);">© 2025 FLEX FORGE. All rights reserved. | No pain, no gain.
+          </p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="https://www.facebook.com" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.twitter.com" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.youtube.com" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- smooth scrolling for internal links -->
+  <script>
+    document.querySelectorAll('.navbar-nav a.nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+            // close navbar on mobile
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            if (navbarCollapse.classList.contains('show')) {
+              document.querySelector('.navbar-toggler').click();
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
